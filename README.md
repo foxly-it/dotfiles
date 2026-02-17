@@ -179,3 +179,5 @@ See [LICENSE](./LICENSE) for details.
 
 > “Homelab, automation & style — made with 💜 by Mark Schenk (Foxly).”  
 > https://foxly.de
+
+![Alt](https://repobeats.axiom.co/api/embed/44acff5cc74acbe2a92a30a1bbbcac64e3e3ae12.svg "Repobeats analytics image")
