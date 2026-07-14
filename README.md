@@ -2,6 +2,18 @@
 
 [🇩🇪 Deutsch](#-deutsch) | [🇬🇧 English](#-english)
 
+> [!IMPORTANT]
+> **Foxly MOTD wurde in ein eigenes Repository verschoben.** Die Version in
+> `motd-scripts/` bleibt nur als historische Referenz erhalten und wird nicht
+> mehr weiterentwickelt. Neuinstallationen, Updates und Migrationen erfolgen
+> ausschließlich über [foxly-it/foxly-motd](https://github.com/foxly-it/foxly-motd).
+> Weitere Informationen gibt es auf [motd.foxly.de](https://motd.foxly.de/).
+>
+> **Foxly MOTD has moved to a dedicated repository.** The version in
+> `motd-scripts/` is retained for historical reference only and is no longer
+> maintained. Use [foxly-it/foxly-motd](https://github.com/foxly-it/foxly-motd)
+> for new installations, updates, and migrations.
+
 ![GitHub Repo size](https://img.shields.io/github/repo-size/foxly-it/dotfiles?style=for-the-badge&color=6f42c1)
 ![GitHub last commit](https://img.shields.io/github/last-commit/foxly-it/dotfiles?style=for-the-badge&color=2b9348)
 ![GitHub stars](https://img.shields.io/github/stars/foxly-it/dotfiles?style=for-the-badge&color=ffaa00)
@@ -31,7 +43,7 @@ Dieses Repository dient gleichzeitig als **Arbeitsgrundlage**, **Referenz** und 
 
 | Bereich | Beschreibung |
 |--------|--------------|
-| 🧠 **motd/** | Farbiges Systeminfo- & Login-Skript (MOTD) für SSH-Logins. Zeigt Hostname, IPs, Uptime, Docker-Status, Systemlast u. v. m. |
+| 🧠 **motd-scripts/** | Veraltete MOTD-Version, nur noch als historische Referenz. Die aktive Version befindet sich in [foxly-it/foxly-motd](https://github.com/foxly-it/foxly-motd). |
 | 🛡️ **adguard-blockpage/** | Vollständig designte, responsive Blockseite für AdGuard Home mit IT-Witz-Rotation, Docker- & Nginx-Integration. |
 | 🐳 **docker-templates/** | Wiederverwendbare Docker- & Docker-Compose-Templates für Homelab- und Server-Stacks. |
 | 🔀 **docker-templates/zoraxy/** | Zoraxy-Templates mit Fokus auf Reverse Proxy, Header-Handling, TLS und sichere Exposition von Diensten. |
@@ -40,17 +52,19 @@ Dieses Repository dient gleichzeitig als **Arbeitsgrundlage**, **Referenz** und 
 
 ## 🧠 MOTD / Sysinfo Scripts
 
-**Pfad:** `motd/`
+**Status:** Legacy – nicht mehr in aktiver Entwicklung
 
-Beim SSH-Login wird eine dynamische Statusübersicht angezeigt, u. a.:
+Die frühere Version unter `motd-scripts/` bleibt zur Nachvollziehbarkeit und
+Migration bestehen. Bitte verwende für Neuinstallationen und Updates nur noch
+das eigenständige Projekt:
 
-- Hostname, Kernel, Uptime, Load
-- Docker-Container-Status
-- RAM- und Plattennutzung
-- optionale Farbverläufe (`lolcat`)
-- deutsch lokalisierte Ausgabe
+- [GitHub-Repository: foxly-it/foxly-motd](https://github.com/foxly-it/foxly-motd)
+- [Website und Installer: motd.foxly.de](https://motd.foxly.de/)
+- [Migrationsanleitung](https://github.com/foxly-it/foxly-motd#migration-der-alten-dotfiles-version)
 
-Standard-Einbindung über `/etc/update-motd.d/10-sysinfo`.
+```bash
+curl -fsSL https://motd.foxly.de/install.sh | sudo bash
+```
 
 ---
 
@@ -85,11 +99,12 @@ für geblockte Domains.
     git clone https://github.com/foxly-it/dotfiles.git /opt/dotfiles
     cd /opt/dotfiles
 
-    sudo cp motd/10-sysinfo /etc/update-motd.d/
-    sudo chmod +x /etc/update-motd.d/10-sysinfo
-
     sudo cp -r adguard-blockpage /opt/
     sudo nginx -t && sudo systemctl reload nginx
+
+Foxly MOTD wird separat aus dem aktiv gepflegten Repository installiert:
+
+    curl -fsSL https://motd.foxly.de/install.sh | sudo bash
 
 ---
 
@@ -125,7 +140,7 @@ This repository serves as a **working base**, **reference**, and **documentation
 
 | Area | Description |
 |------|-------------|
-| 🧠 **motd/** | Colored system info & login script (MOTD) for SSH logins. Displays hostname, IPs, uptime, Docker status, system load, and more. |
+| 🧠 **motd-scripts/** | Legacy MOTD version retained for historical reference. The actively maintained version lives at [foxly-it/foxly-motd](https://github.com/foxly-it/foxly-motd). |
 | 🛡️ **adguard-blockpage/** | Fully designed, responsive custom block page for AdGuard Home with IT joke rotation and Docker/Nginx support. |
 | 🐳 **docker-templates/** | Reusable Docker and Docker Compose templates for homelab and server stacks. |
 | 🔀 **docker-templates/zoraxy/** | Zoraxy reverse proxy templates focusing on header handling, TLS, and secure service exposure. |
@@ -134,14 +149,18 @@ This repository serves as a **working base**, **reference**, and **documentation
 
 ## 🧠 MOTD / Sysinfo Scripts
 
-**Path:** `motd/`
+**Status:** Legacy – no longer actively maintained
 
-Displays a dynamic system overview on SSH login, including:
+The former version in `motd-scripts/` remains available for traceability and
+migration. For new installations and updates, use only the dedicated project:
 
-- hostname, kernel, uptime, load
-- Docker container status
-- memory and disk usage
-- optional color gradients via `lolcat`
+- [GitHub repository: foxly-it/foxly-motd](https://github.com/foxly-it/foxly-motd)
+- [Website and installer: motd.foxly.de](https://motd.foxly.de/)
+- [Migration guide](https://github.com/foxly-it/foxly-motd#migrating-the-legacy-dotfiles-version)
+
+```bash
+curl -fsSL https://motd.foxly.de/install.sh | sudo bash
+```
 
 ---
 

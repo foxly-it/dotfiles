@@ -1,3 +1,30 @@
+# ⚠️ Legacy: Foxly MOTD
+
+> [!CAUTION]
+> Diese Version wird nicht mehr weiterentwickelt und erhält keine Updates oder
+> Fehlerbehebungen. Der Ordner bleibt ausschließlich als historische Referenz
+> und zur Unterstützung bestehender Migrationen erhalten.
+>
+> This version is no longer maintained and receives no updates or fixes. This
+> directory is retained solely for historical reference and existing migrations.
+>
+> **Aktiv gepflegte Version / actively maintained version:**
+> [foxly-it/foxly-motd](https://github.com/foxly-it/foxly-motd)
+>
+> **Website & Installer:** [motd.foxly.de](https://motd.foxly.de/)
+>
+> **Migration:** [Deutsche Anleitung](https://github.com/foxly-it/foxly-motd#migration-der-alten-dotfiles-version) ·
+> [English guide](https://github.com/foxly-it/foxly-motd#migrating-the-legacy-dotfiles-version)
+
+Für Neuinstallationen, Updates und Migrationen bitte ausschließlich die neue
+Version verwenden:
+
+```bash
+curl -fsSL https://motd.foxly.de/install.sh | sudo bash
+```
+
+---
+
 <!-- Foxly IT MOTD / Sysinfo -->
 ![Made by Foxly IT](https://img.shields.io/badge/Made%20by-Foxly%20IT-6f42c1?style=for-the-badge&logo=github&logoColor=white)
 ![Shell Script](https://img.shields.io/badge/Bash-Script-2b9348?style=for-the-badge&logo=gnu-bash&logoColor=white)
@@ -6,7 +33,7 @@
 
 ![MOTD-Header](asset/motd.jpg)
 
-# MOTD – farbiger Hostname + deutsches System-Dashboard (Ubuntu/Debian)
+# Historische Dokumentation: MOTD – farbiger Hostname + deutsches System-Dashboard
 
 Dieses Projekt liefert ein modernes, dynamisches MOTD:
 - 🌈 Hostname-Banner (FIGlet + lolcat, mit TTY-losen Logins kompatibel)
@@ -31,10 +58,12 @@ command -v /usr/local/bin/lolcat >/dev/null || sudo ln -s "$(command -v lolcat)"
 
 ## Installation
 
+Der bisherige Installer ist veraltet und soll nicht mehr ausgeführt werden.
+Der aktuelle Installer erkennt vorhandene Installationen und bietet die sichere
+Migration auf Foxly MOTD an:
+
 ```bash
-git clone https://github.com/foxly-it/dotfiles.git
-cd dotfiles/motd-scripts
-sudo bash install.sh
+curl -fsSL https://motd.foxly.de/install.sh | sudo bash
 ```
 
 ### Deaktivieren der Ubuntu-Standardmeldungen
